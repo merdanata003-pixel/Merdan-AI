@@ -22,10 +22,30 @@ for msg in st.session_state.messages:
 
 prompt = st.chat_input("Soragyňy ýaz...")
 
-MODELS_TO_TRY = [
-    "gemini-3.8-flash",
-    "gemini-2.5-flash",
-]
+
+def get_working_models(genai_client):
+    candidates = []
+    try:
+        for m in genai_client.models.list():
+            name = getattr(m, "name", "")
+            clean_name = name.replace("models/", "") if name else ""
+            actions = getattr(m, "supported_actions", None) or []
+            if clean_name and ("generateContent" in actions or not actions):
+                candidates.append(clean_name)
+    except Exception:
+        pass
+
+    fallback = [
+        "gemini-3.8-flash",
+        "gemini-3.0-flash",
+        "gemini-2.0-flash",
+        "gemini-1.5-flash",
+    ]
+    for item in fallback:
+        if item not in candidates:
+            candidates.append(item)
+    return candidates
+
 
 if prompt:
     st.session_state.messages.append({"role": "user", "content": prompt})
@@ -33,16 +53,18 @@ if prompt:
         st.markdown(prompt)
 
     reply_text = None
+    used_model = None
     last_error = None
 
-    for model_name in MODELS_TO_TRY:
+    for model_name in get_working_models(client):
         try:
             response = client.models.generate_content(
                 model=model_name,
                 contents=prompt,
             )
-            if response.text:
+            if response and response.text:
                 reply_text = response.text
+                used_model = model_name
                 break
         except Exception as e:
             last_error = e
@@ -51,6 +73,7 @@ if prompt:
     with st.chat_message("assistant"):
         if reply_text:
             st.markdown(reply_text)
+            st.caption(f"Model: {used_model}")
             st.session_state.messages.append({"role": "assistant", "content": reply_text})
         else:
-            st.error(f"Ýalňyşlyk ýüze çykdy: {last_error}")
+            st.error(f"Hiç bir model bilen jogap alyp bolmady. Soňky ýalňyşlyk: {last_error}")
