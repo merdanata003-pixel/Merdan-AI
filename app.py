@@ -1,7 +1,10 @@
 
 import os
 import streamlit as st
-from google import genai, types
+
+from google import genai
+from google.genai import types
+
 
 # =====================================
 # MERDAN AI 2.0
