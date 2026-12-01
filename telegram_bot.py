@@ -44,10 +44,11 @@ async def chat(update: Update, context: ContextTypes.DEFAULT_TYPE):
         for i in range(0, len(answer), 4000):
             await update.message.reply_text(answer[i:i+4000])
 
-    except Exception:
-        await update.message.reply_text(
-            "Bagyşla, häzir ýalňyşlyk ýüze çykdy. Täzeden synanyş!"
-        )
+     except Exception as e:
+    print("GEMINI ERROR:", repr(e))
+    await update.message.reply_text(
+        f"AI ýalňyşlygy: {str(e)[:500]}"
+    )
 
 async def run_bot():
     app = Application.builder().token(TOKEN).build()
