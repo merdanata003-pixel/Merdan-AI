@@ -2,6 +2,9 @@ import os
 import io
 import json
 import textwrap
+from telegram_bot import start_bot
+
+start_bot()
 from datetime import datetime
 
 import streamlit as st
