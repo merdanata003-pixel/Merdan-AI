@@ -30,7 +30,7 @@ st.caption("Akylly şahsy AI kömekçiňiz — Chat, Surat redaktory we PowerPoi
 
 # Use a model name that can be changed in Render without editing code.
 # Set GEMINI_MODEL in Render Environment to a model available to your API key.
-MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
 
 SYSTEM_PROMPT = """
 Sen Merdan AI atly akylly şahsy kömekçi.
