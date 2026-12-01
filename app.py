@@ -6,7 +6,8 @@ from datetime import datetime
 
 import streamlit as st
 from PIL import Image, ImageEnhance, ImageFilter, ImageOps
-from google import genai, types
+from google import genai
+from google.genai import types
 from pptx import Presentation
 from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
